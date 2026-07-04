@@ -55,7 +55,13 @@ class Student:
         df.to_csv("data/students.csv", index= False)
         print(f"Student with ID {student_id} deleted successfully.") 
         
+    def get_all_students():
+        df = pd.read_csv("data/students.csv")
+        return df
         
-s1 = Student(12345, "janvi","AIDS")
+        
+s1 = Student(1234, "Janvi", "AIDS")
+s2 = Student(6789, "yojan", "AIDS")
 
-s1.delete_student(12345)
+s3 = Student.get_all_students()
+print(s3)
