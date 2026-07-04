@@ -62,7 +62,21 @@ class AttendanceManager:
         today_attendance = attendance[attendance["date"] == today]
         print(today_attendance)  
         
+    def attendance_by_student(self):
+        student_id = input("Enter Student ID: ")
+        attendance = pd.read_csv(self.FILE_PATH)
+        student = attendance[attendance["student_id"] == int(student_id)]
+        print(student)
+        
+    def attendance_by_date(self):
+        date = input("Enter date (DD-MM-YYYY): ")
+        attendance = pd.read_csv(self.FILE_PATH)
+        result = attendance[attendance["date"] == date]
+        print(result)
+        
         
 attendance = AttendanceManager()
 attendance.mark_attendance()
 attendance.view_today_attendance()
+attendance.attendance_by_student()
+attendance.attendance_by_date()
