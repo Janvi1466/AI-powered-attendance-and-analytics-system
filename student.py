@@ -1,26 +1,29 @@
 import pandas as pd
-
-students_df = pd.DataFrame(
-    columns=["student_id", "name", "department"]
-)
-
-attendance_df = pd.DataFrame(
-    columns=["student_id", "name", "date", "time", "status"]
-)
-
-students_df.to_csv("data/students.csv", index=False)
-attendance_df.to_csv("data/attendance.csv", index=False)
+import os 
 
 class Student:
-    def __init__(self, student_id, name, department):
-        self.student_id = student_id
-        self.name = name
-        self.department = department
+    FILE_PATH = "data/students.csv"
+    def __init__(self):
+        if not os.path.exists(self.FILE_PATH):
+
+            df = pd.DataFrame(columns=[
+                "student_id",
+                "name",
+                "department"
+            ])
+
+            df.to_csv(self.FILE_PATH, index=False)
+    
+    def add_student(self):
+        self.student_id = int(input("Enter Student ID: "))
+        self.name = input("Enter Student name: ")
+        self.department = input("Enter Department: ")
         
         self.save_to_csv()
+        print("Student added successfully!!")
         
     def save_to_csv(self):
-        student_data = {"Student_id": self.student_id, "name":self.name, "department":self.department}
+        student_data = {"student_id": self.student_id, "name":self.name, "department":self.department}
         
         df = pd.DataFrame([student_data])
         
@@ -30,38 +33,40 @@ class Student:
     def get_details(self):
         print(f"Student ID: {self.student_id}\t Name: {self.name}\t Department: {self.department}")
         
-    def update_details(self, new_name = None, new_department = None):
-        if new_name is not None:
-            if new_name.strip() == "":
-                raise ValueError("Name cannot be empty.")
-            self.name = new_name
+    def update_details(self, student_id):
+        df = pd.read_csv("data/students.csv")
+
+        if student_id not in df["student_id"].values:
+            print("Student not found.")
+            return
+        
+        new_name = input("Enter new name (leave blank to keep same): ").strip()
+        new_department = input("Enter new department (leave blank to keep same): ").strip()
+        
+        if new_name != "":
+            df.loc[df["student_id"] == student_id, "name"] = new_name
             
-        if new_department is not None:
-            if new_department.strip() == "":
-                raise ValueError("Department cannot be empty.")
-            self.department = new_department
+        if new_department != "":
+            df.loc[df["student_id"] == student_id, "department"] = new_department
             
-        print("Student details updated successfully.")
+        df.to_csv("data/students.csv", index=False)
+        print("Student updated successfully!")
         
         
-    def delete_student(self, student_id):
+    def delete_student(self):
         df = pd.read_csv("data/students.csv")
         
+        student_id = int(input("Enter Student ID to delete: "))
         if student_id not in df["student_id"].values:
             print('Student not found.')
             return
         df = df[df["student_id"] != student_id]
         
         df.to_csv("data/students.csv", index= False)
-        print(f"Student with ID {student_id} deleted successfully.") 
+        print(f"Student deleted successfully.") 
         
-    def get_all_students():
+    def get_all_students(self):
         df = pd.read_csv("data/students.csv")
         return df
         
-        
-s1 = Student(1234, "Janvi", "AIDS")
-s2 = Student(6789, "yojan", "AIDS")
-
-s3 = Student.get_all_students()
-print(s3)
+    

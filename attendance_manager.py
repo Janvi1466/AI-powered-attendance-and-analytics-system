@@ -3,30 +3,35 @@ import pandas as pd
 from datetime import datetime
 import os
 
-attendance_df = pd.DataFrame(
-    columns=["student_id", "name", "date", "time", "status"]
-)
-
-attendance_df.to_csv("data/attendance.csv", index=False)
-
-students = pd.read_csv("data/students.csv")
-FILE_PATH = "data/attendance.csv"
 
 class AttendanceManager:
     FILE_PATH = "data/attendance.csv"
-    def __init__(self):
-        pass
     
+    def __init__(self):
+        if not os.path.exists(self.FILE_PATH):
+
+            df = pd.DataFrame(columns=[
+                "student_id",
+                "name",
+                "date",
+                "time",
+                "status"
+            ])
+
+            df.to_csv(self.FILE_PATH, index=False)
+    
+    print(os.path.abspath("data/students.csv"))
+
     def mark_attendance(self):
         attendance = pd.read_csv(self.FILE_PATH)
-        student_id = input("Enter Student ID: ").strip()
-
+        
         try:
-            student_id = int(student_id)
+            student_id = int(input("Enter Student ID: ").strip())
         except ValueError:
             print("Invalid Student ID.")
             return
 
+        students = pd.read_csv("data/students.csv")
         student = students[students["student_id"] == student_id]
 
         if student.empty:
@@ -69,14 +74,8 @@ class AttendanceManager:
         print(student)
         
     def attendance_by_date(self):
-        date = input("Enter date (DD-MM-YYYY): ")
+        date = input("Enter date (YYYY-MM-DD): ")
         attendance = pd.read_csv(self.FILE_PATH)
         result = attendance[attendance["date"] == date]
         print(result)
         
-        
-attendance = AttendanceManager()
-attendance.mark_attendance()
-attendance.view_today_attendance()
-attendance.attendance_by_student()
-attendance.attendance_by_date()
