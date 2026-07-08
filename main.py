@@ -19,7 +19,10 @@ while True:
     print("8. Low Attendance Students")
     print("9. Most Regular Students")
     print("10. Monthly Report")
-    print("11. Exit")
+    print("11. Attendance Bar chart")
+    print("12. Present vs Absent")
+    print("13. Attendance heatmap")
+    print("14. Exit")
 
     choice = input("\nEnter your choice: ")
 
@@ -53,8 +56,17 @@ while True:
 
     elif choice == "10":
         analytics.monthly_report()
-
+        
     elif choice == "11":
+        analytics.attendance_bar_chart()
+        
+    elif choice == "12":
+        analytics.present_vs_absent()
+        
+    elif choice == "13":
+        analytics.attendance_heatmap()
+
+    elif choice == "14":
         print("Thank you for using the system!")
         break
 
