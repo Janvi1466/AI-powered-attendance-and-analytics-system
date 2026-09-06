@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AttendAI | Smart Attendance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <div>
+                <h2>Attend<span>AI</span></h2>
+                <p>Smart Attendance</p>
+            </div>
+        </div>
+
+        <nav>
+
+            <p class="menu-title">MAIN</p>
+
+            <a href="#" class="nav-item active" onclick="showPage('dashboard', this)">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-item" onclick="showPage('students', this)">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="#" class="nav-item" onclick="showPage('attendance', this)">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Attendance</span>
+            </a>
+
+            <a href="#" class="nav-item" onclick="showPage('analytics', this)">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+
+            <p class="menu-title">MANAGEMENT</p>
+
+            <a href="#" class="nav-item" onclick="showPage('reports', this)">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="#" class="nav-item" onclick="showPage('settings', this)">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="dark-toggle">
+                <i class="fa-solid fa-moon"></i>
+                <span>Dark Mode</span>
+
+                <label class="switch">
+                    <input type="checkbox" id="darkMode">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">A</div>
+
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="mobile-menu" onclick="toggleSidebar()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search anything...">
+            </div>
+
+            <div class="top-actions">
+
+                <button class="icon-btn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="top-profile">
+                    <div class="avatar small">A</div>
+
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Faculty</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard" class="page active-page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Good morning, Admin 👋</h1>
+                    <p>Here's what's happening with your attendance today.</p>
+                </div>
+
+                <div class="date-box">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+            </div>
+
+
+            <!-- STAT CARDS -->
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <span class="trend positive">
+                            <i class="fa-solid fa-arrow-up"></i> 4.2%
+                        </span>
+                    </div>
+
+                    <p>Total Students</p>
+                    <h2>120</h2>
+                    <small>Registered students</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+
+                        <span class="trend positive">
+                            <i class="fa-solid fa-arrow-up"></i> 2.8%
+                        </span>
+                    </div>
+
+                    <p>Present Today</p>
+                    <h2>108</h2>
+                    <small>90% of total students</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon red">
+                            <i class="fa-solid fa-user-xmark"></i>
+                        </div>
+
+                        <span class="trend negative">
+                            <i class="fa-solid fa-arrow-down"></i> 1.4%
+                        </span>
+                    </div>
+
+                    <p>Absent Today</p>
+                    <h2>12</h2>
+                    <small>10% of total students</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-chart-simple"></i>
+                        </div>
+
+                        <span class="trend positive">
+                            <i class="fa-solid fa-arrow-up"></i> 3.1%
+                        </span>
+                    </div>
+
+                    <p>Overall Attendance</p>
+                    <h2>90%</h2>
+                    <small>Above 75% threshold</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHART ROW -->
+
+            <div class="dashboard-grid">
+
+                <div class="card chart-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Attendance Overview</h3>
+                            <p>Attendance percentage over time</p>
+                        </div>
+
+                        <select id="chartFilter" onchange="updateLineChart()">
+                            <option value="7">Last 7 Days</option>
+                            <option value="30">Last 30 Days</option>
+                            <option value="year">This Year</option>
+                        </select>
+
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="attendanceChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="card chart-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Today's Attendance</h3>
+                            <p>Present vs absent</p>
+                        </div>
+
+                    </div>
+
+                    <div class="donut-container">
+                        <canvas id="attendanceDonut"></canvas>
+
+                        <div class="donut-center">
+                            <strong>90%</strong>
+                            <span>Attendance</span>
+                        </div>
+                    </div>
+
+                    <div class="legend">
+
+                        <div>
+                            <span class="legend-dot present"></span>
+                            Present
+                            <strong>108</strong>
+                        </div>
+
+                        <div>
+                            <span class="legend-dot absent"></span>
+                            Absent
+                            <strong>12</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOWER ROW -->
+
+            <div class="dashboard-grid lower">
+
+                <!-- AT RISK -->
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Students Requiring Attention</h3>
+                            <p>Attendance below 75%</p>
+                        </div>
+
+                        <button class="text-btn" onclick="showPage('students')">
+                            View All
+                        </button>
+
+                    </div>
+
+                    <div class="risk-list">
+
+                        <div class="student-row">
+
+                            <div class="student-info">
+                                <div class="student-avatar">RS</div>
+
+                                <div>
+                                    <strong>Rahul Sharma</strong>
+                                    <small>ST001 · AI & DS</small>
+                                </div>
+                            </div>
+
+                            <div class="attendance-value">
+                                <strong>68%</strong>
+                                <span class="badge danger">At Risk</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="student-row">
+
+                            <div class="student-info">
+                                <div class="student-avatar">AM</div>
+
+                                <div>
+                                    <strong>Ananya Mehta</strong>
+                                    <small>ST002 · AI & DS</small>
+                                </div>
+                            </div>
+
+                            <div class="attendance-value">
+                                <strong>72%</strong>
+                                <span class="badge warning">Warning</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="student-row">
+
+                            <div class="student-info">
+                                <div class="student-avatar">RP</div>
+
+                                <div>
+                                    <strong>Rohan Patel</strong>
+                                    <small>ST003 · AI & DS</small>
+                                </div>
+                            </div>
+
+                            <div class="attendance-value">
+                                <strong>61%</strong>
+                                <span class="badge danger">Critical</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Quick Actions</h3>
+                            <p>Frequently used actions</p>
+                        </div>
+
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <button onclick="showPage('students')">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>Add Student</span>
+                        </button>
+
+                        <button onclick="showPage('attendance')">
+                            <i class="fa-solid fa-calendar-plus"></i>
+                            <span>Mark Attendance</span>
+                        </button>
+
+                        <button onclick="showPage('analytics')">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>View Analytics</span>
+                        </button>
+
+                        <button onclick="showPage('reports')">
+                            <i class="fa-solid fa-file-export"></i>
+                            <span>Generate Report</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT ATTENDANCE -->
+
+            <div class="card recent-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h3>Recent Attendance</h3>
+                        <p>Latest attendance records</p>
+                    </div>
+
+                    <button class="text-btn" onclick="showPage('attendance')">
+                        View All
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Student ID</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr>
+                            <td>
+                                <div class="table-user">
+                                    <div class="student-avatar">RS</div>
+                                    Rahul Sharma
+                                </div>
+                            </td>
+
+                            <td>ST001</td>
+                            <td>06 Sep 2026</td>
+                            <td>09:02 AM</td>
+
+                            <td>
+                                <span class="status present-status">
+                                    <i class="fa-solid fa-circle"></i>
+                                    Present
+                                </span>
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <td>
+                                <div class="table-user">
+                                    <div class="student-avatar">AM</div>
+                                    Ananya Mehta
+                                </div>
+                            </td>
+
+                            <td>ST002</td>
+                            <td>06 Sep 2026</td>
+                            <td>09:05 AM</td>
+
+                            <td>
+                                <span class="status present-status">
+                                    <i class="fa-solid fa-circle"></i>
+                                    Present
+                                </span>
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <td>
+                                <div class="table-user">
+                                    <div class="student-avatar">RP</div>
+                                    Rohan Patel
+                                </div>
+                            </td>
+
+                            <td>ST003</td>
+                            <td>06 Sep 2026</td>
+                            <td>09:14 AM</td>
+
+                            <td>
+                                <span class="status absent-status">
+                                    <i class="fa-solid fa-circle"></i>
+                                    Absent
+                                </span>
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STUDENTS ================= -->
+
+        <section id="students" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Students</h1>
+                    <p>Manage students and their attendance records.</p>
+                </div>
+
+                <button class="primary-btn" onclick="openModal()">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Student
+                </button>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="table-toolbar">
+
+                    <div class="table-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            type="text"
+                            id="studentSearch"
+                            placeholder="Search students..."
+                            onkeyup="searchStudents()">
+                    </div>
+
+                    <select>
+                        <option>All Courses</option>
+                        <option>AI & DS</option>
+                        <option>Computer Engineering</option>
+                    </select>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table id="studentTable">
+
+                        <thead>
+
+                        <tr>
+                            <th>Student</th>
+                            <th>ID</th>
+                            <th>Course</th>
+                            <th>Attendance</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="studentTableBody">
+
+                        <tr>
+                            <td>
+                                <div class="table-user">
+                                    <div class="student-avatar">RS</div>
+                                    Rahul Sharma
+                                </div>
+                            </td>
+                            <td>ST001</td>
+                            <td>AI & DS</td>
+                            <td><strong>68%</strong></td>
+                            <td><span class="badge danger">At Risk</span></td>
+                            <td>
+                                <button class="action-btn">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button class="action-btn delete" onclick="deleteRow(this)">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <td>
+                                <div class="table-user">
+                                    <div class="student-avatar">AM</div>
+                                    Ananya Mehta
+                                </div>
+                            </td>
+                            <td>ST002</td>
+                            <td>AI & DS</td>
+                            <td><strong>92%</strong></td>
+                            <td><span class="badge success">Excellent</span></td>
+                            <td>
+                                <button class="action-btn">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button class="action-btn delete" onclick="deleteRow(this)">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <td>
+                                <div class="table-user">
+                                    <div class="student-avatar">RP</div>
+                                    Rohan Patel
+                                </div>
+                            </td>
+                            <td>ST003</td>
+                            <td>AI & DS</td>
+                            <td><strong>61%</strong></td>
+                            <td><span class="badge danger">Critical</span></td>
+                            <td>
+                                <button class="action-btn">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button class="action-btn delete" onclick="deleteRow(this)">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <td>
+                                <div class="table-user">
+                                    <div class="student-avatar">SK</div>
+                                    Sneha Kulkarni
+                                </div>
+                            </td>
+                            <td>ST004</td>
+                            <td>AI & DS</td>
+                            <td><strong>95%</strong></td>
+                            <td><span class="badge success">Excellent</span></td>
+                            <td>
+                                <button class="action-btn">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button class="action-btn delete" onclick="deleteRow(this)">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ATTENDANCE ================= -->
+
+        <section id="attendance" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Attendance</h1>
+                    <p>Mark and manage daily student attendance.</p>
+                </div>
+
+                <button class="primary-btn" onclick="showToast('Attendance saved successfully!')">
+                    <i class="fa-solid fa-check"></i>
+                    Save Attendance
+                </button>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="attendance-controls">
+
+                    <div>
+                        <label>Date</label>
+                        <input type="date" value="2026-09-06">
+                    </div>
+
+                    <div class="table-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search student...">
+                    </div>
+
+                    <button class="secondary-btn"
+                            onclick="markAllPresent()">
+                        Mark All Present
+                    </button>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>ID</th>
+                            <th>Course</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr>
+                            <td>
+                                <div class="table-user">
+                                    <div class="student-avatar">RS</div>
+                                    Rahul Sharma
+                                </div>
+                            </td>
+
+                            <td>ST001</td>
+                            <td>AI & DS</td>
+
+                            <td>
+                                <span class="attendance-toggle present">
+                                    <i class="fa-solid fa-check"></i>
+                                    Present
+                                </span>
+                            </td>
+
+                            <td>
+                                <button class="action-btn"
+                                        onclick="toggleAttendance(this)">
+                                    Change
+                                </button>
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <td>
+                                <div class="table-user">
+                                    <div class="student-avatar">AM</div>
+                                    Ananya Mehta
+                                </div>
+                            </td>
+
+                            <td>ST002</td>
+                            <td>AI & DS</td>
+
+                            <td>
+                                <span class="attendance-toggle present">
+                                    <i class="fa-solid fa-check"></i>
+                                    Present
+                                </span>
+                            </td>
+
+                            <td>
+                                <button class="action-btn"
+                                        onclick="toggleAttendance(this)">
+                                    Change
+                                </button>
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <td>
+                                <div class="table-user">
+                                    <div class="student-avatar">RP</div>
+                                    Rohan Patel
+                                </div>
+                            </td>
+
+                            <td>ST003</td>
+                            <td>AI & DS</td>
+
+                            <td>
+                                <span class="attendance-toggle absent">
+                                    <i class="fa-solid fa-xmark"></i>
+                                    Absent
+                                </span>
+                            </td>
+
+                            <td>
+                                <button class="action-btn"
+                                        onclick="toggleAttendance(this)">
+                                    Change
+                                </button>
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ANALYTICS ================= -->
+
+        <section id="analytics" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Analytics</h1>
+                    <p>Understand attendance patterns and student performance.</p>
+                </div>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <p>Overall Attendance</p>
+                    <h2>90%</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                    <p>Average Attendance</p>
+                    <h2>87%</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>Highest Attendance</p>
+                    <h2>98%</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <p>Below 75%</p>
+                    <h2>12</h2>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div class="card chart-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Attendance by Student</h3>
+                            <p>Individual attendance percentage</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="studentChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="card chart-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Monthly Attendance</h3>
+                            <p>Attendance trend</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= REPORTS ================= -->
+
+        <section id="reports" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Reports</h1>
+                    <p>Generate and export attendance reports.</p>
+                </div>
+
+            </div>
+
+
+            <div class="card report-card">
+
+                <div class="report-icon">
+                    <i class="fa-solid fa-file-chart-column"></i>
+                </div>
+
+                <h2>Generate Attendance Report</h2>
+
+                <p>Select the required filters and generate a report.</p>
+
+
+                <div class="report-form">
+
+                    <div>
+                        <label>From Date</label>
+                        <input type="date" value="2026-09-01">
+                    </div>
+
+                    <div>
+                        <label>To Date</label>
+                        <input type="date" value="2026-09-06">
+                    </div>
+
+                    <div>
+                        <label>Student</label>
+
+                        <select>
+                            <option>All Students</option>
+                            <option>Rahul Sharma</option>
+                            <option>Ananya Mehta</option>
+                            <option>Rohan Patel</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div class="report-buttons">
+
+                    <button class="primary-btn"
+                            onclick="showToast('Report generated successfully!')">
+                        <i class="fa-solid fa-file-lines"></i>
+                        Generate Report
+                    </button>
+
+                    <button class="secondary-btn"
+                            onclick="exportCSV()">
+                        <i class="fa-solid fa-download"></i>
+                        Export CSV
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SETTINGS ================= -->
+
+        <section id="settings" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Settings</h1>
+                    <p>Configure your attendance system.</p>
+                </div>
+
+            </div>
+
+
+            <div class="settings-grid">
+
+                <div class="card settings-card">
+
+                    <div class="settings-title">
+                        <i class="fa-solid fa-building"></i>
+
+                        <div>
+                            <h3>General</h3>
+                            <p>Basic system configuration</p>
+                        </div>
+                    </div>
+
+                    <label>Institution Name</label>
+                    <input type="text" value="KJ Somaiya School of Engineering">
+
+                    <label>Academic Year</label>
+                    <input type="text" value="2026-27">
+
+                    <label>Attendance Threshold</label>
+                    <input type="number" value="75">
+
+                </div>
+
+
+                <div class="card settings-card">
+
+                    <div class="settings-title">
+                        <i class="fa-solid fa-bell"></i>
+
+                        <div>
+                            <h3>Notifications</h3>
+                            <p>Manage attendance alerts</p>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <strong>Low Attendance Alerts</strong>
+                            <small>Notify when attendance falls below threshold.</small>
+                        </div>
+
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+
+                    <div class="setting-row">
+                        <div>
+                            <strong>Daily Summary</strong>
+                            <small>Receive daily attendance summary.</small>
+                        </div>
+
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD STUDENT MODAL -->
+
+<div class="modal-overlay" id="studentModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Add Student</h2>
+                <p>Add a new student to the system.</p>
+            </div>
+
+            <button onclick="closeModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <form onsubmit="addStudent(event)">
+
+            <label>Student ID</label>
+            <input id="newId" type="text" placeholder="e.g. ST005" required>
+
+            <label>Student Name</label>
+            <input id="newName" type="text" placeholder="Enter full name" required>
+
+            <label>Course</label>
+
+            <select id="newCourse">
+                <option>AI & DS</option>
+                <option>Computer Engineering</option>
+                <option>Information Technology</option>
+            </select>
+
+            <label>Email</label>
+            <input id="newEmail" type="email" placeholder="student@example.com">
+
+
+            <div class="modal-buttons">
+
+                <button type="button"
+                        class="secondary-btn"
+                        onclick="closeModal()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Add Student
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div id="toast" class="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">Success!</span>
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
